@@ -111,6 +111,9 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.9.4
+- Renamed the Health tab's "Log Health Event" button to "Log Event"
+
 ### v1.9.3
 - The Health event sheet's From / To dates now open a month-grid calendar in the same style as the History calendars (month arrows, today highlighted, selected day in red, future days greyed out) instead of the Day / Month / Year list
 - Fixed the browser address bar reappearing in the Android app: verification reads `assetlinks.json` from the domain root (`zeroaid.github.io`, a separate repo), which still had the old signing key's fingerprint after the rotation. It now has the new one
