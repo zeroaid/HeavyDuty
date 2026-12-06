@@ -2,3 +2,10 @@ secrets/
 *.backup.html
 minify*.py
 analyze.py
+
+# Signing keys and credentials must never be committed
+*.jks
+*.keystore
+*.p12
+*.pem
+.env

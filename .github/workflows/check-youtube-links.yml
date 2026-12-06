@@ -5,11 +5,18 @@ on:
     - cron: '0 9 * * 1' # Every Monday 9am UTC
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Check YouTube video links
         id: check
@@ -47,10 +54,12 @@ jobs:
 
       - name: Create issue for dead links
         if: steps.check.outputs.has_dead == 'true'
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          DEAD_LINKS: ${{ steps.check.outputs.dead_links }}
         with:
           script: |
-            const dead = `${{ steps.check.outputs.dead_links }}`;
+            const dead = process.env.DEAD_LINKS;
             const existing = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
               repo: context.repo.repo,

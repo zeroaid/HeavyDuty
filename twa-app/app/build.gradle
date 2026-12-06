@@ -17,9 +17,9 @@ android {
     signingConfigs {
         release {
             storeFile file(System.getenv('KEYSTORE_PATH') ?: 'keystore.jks')
-            storePassword System.getenv('STORE_PASSWORD') ?: 'heavyduty2024'
+            storePassword System.getenv('STORE_PASSWORD')
             keyAlias System.getenv('KEY_ALIAS') ?: 'heavyduty'
-            keyPassword System.getenv('KEY_PASSWORD') ?: 'heavyduty2024'
+            keyPassword System.getenv('KEY_PASSWORD')
         }
     }
 

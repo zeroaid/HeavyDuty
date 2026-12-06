@@ -1,15 +1,13 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Deploys the web app to GitHub Pages. Only the files listed in "Stage site files"
+# are published - nothing else in the repo (configs, docs, Android project) goes live.
 name: Deploy static content to Pages
 
 on:
   push:
-    branches: ["main", "master"]
+    branches: ["main"]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: "pages"
@@ -21,16 +19,37 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: '.'
+          persist-credentials: false
+
+      - name: Stage site files
+        run: |
+          set -euo pipefail
+          mkdir -p _site/.well-known
+          cp index.html sw.js manifest.json \
+             heavy-duty-logo.png icon-192.png icon-512.png icon-512-maskable.png \
+             mike-mentzer-doing-barbell-curls-2000511149.jpg \
+             _site/
+          cp .well-known/assetlinks.json _site/.well-known/
+          echo "Publishing:"; find _site -type f | sort
+
+      - name: Setup Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+          # Needed for .well-known/assetlinks.json (Android app verification)
           include-hidden-files: true
+
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
