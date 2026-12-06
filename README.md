@@ -111,6 +111,10 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.9.1
+- The Health event sheet now uses the same Day / Month / Year picker as the Recovery sheet instead of the phone's native date picker, so it matches the rest of the app. "To" is replaced by a Still ongoing / Ended toggle that reveals the end date only when needed, and impossible dates (e.g. 31 Feb) are rejected
+- Security: the website now publishes only the files the app needs; CI workflows are pinned to exact action commits with least-privilege permissions; the Android signing key was rotated after the old one was found exposed in public build artifacts. **Uninstall the old Android app and install the v27 APK** - the old one can't update across the key change
+
 ### v1.9.0
 - New **Health** tab in History for logging illness, injury and travel as a date range (leave the end blank while it's ongoing), with an optional note. Events are included in JSON export/import and the Google Drive backup
 - "Exercises Improved" no longer counts a drop in performance against you if the session fell during a logged event, or within 14 days after an illness or injury ends - it's shown as e.g. "-3.5kg · After illness" instead of a red decline, the same way Quality focus already works
