@@ -111,6 +111,9 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.9.5
+- Shortened the Health event sheet titles to "Log Event" / "Edit Event"
+
 ### v1.9.4
 - Renamed the Health tab's "Log Health Event" button to "Log Event"
 
