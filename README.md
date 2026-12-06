@@ -111,6 +111,9 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.9.2
+- The Health tab now has the same month calendar as the Recovery tab - collapsed to a "{n} events this month" header by default, expandable, with month navigation and a Today shortcut. Every day covered by an event (ongoing ones up to today) is highlighted, and tapping it opens that event
+
 ### v1.9.1
 - The Health event sheet now uses the same Day / Month / Year picker as the Recovery sheet instead of the phone's native date picker, so it matches the rest of the app. "To" is replaced by a Still ongoing / Ended toggle that reveals the end date only when needed, and impossible dates (e.g. 31 Feb) are rejected
 - Security: the website now publishes only the files the app needs; CI workflows are pinned to exact action commits with least-privilege permissions; the Android signing key was rotated after the old one was found exposed in public build artifacts. **Uninstall the old Android app and install the v27 APK** - the old one can't update across the key change
