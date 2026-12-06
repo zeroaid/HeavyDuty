@@ -34,6 +34,11 @@ This app gives you everything you need to follow the system. Consolidated and Le
 - **Re-analyse** - re-run AI analysis on any session or all sessions at once
 - **Filtering** - filter by activity type, zone, time of day or month
 
+### Health Events
+- **Illness, injury & travel log** - record a date range (or an ongoing period) with an optional note from the Health tab in History
+- **Fair progress tracking** - a drop in performance during an event, or up to 14 days after an illness or injury, is shown in context and not counted against you in "Exercises Improved"
+- **AI-aware** - Insights chat and reports see every logged event and which sessions fell during or just after one, so a post-illness dip isn't read as a plateau or overtraining
+
 ### AI Insights
 - **Training analysis** - Claude-powered deep-dive into your workout history, progressive overload trends and recovery patterns
 - **HIT-specific coaching** - analysis framed around Heavy Duty principles, not generic fitness advice
@@ -42,7 +47,7 @@ This app gives you everything you need to follow the system. Consolidated and Le
 - **API key management** - bring your own Anthropic key, stored only in `localStorage`
 
 ### Data & Backup
-- **JSON backup / restore** - full export including workouts, recovery logs, photos and athlete profile
+- **JSON backup / restore** - full export including workouts, recovery logs, health events, photos and athlete profile
 - **Google Drive auto-backup** - syncs after every save, surfaces a reconnect prompt when the session expires
 - **IndexedDB photo storage** - no localStorage quota limits
 - **Auto migration** - existing photos move from localStorage to IndexedDB on first launch
@@ -105,6 +110,11 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 ---
 
 ## Changelog
+
+### v1.9.0
+- New **Health** tab in History for logging illness, injury and travel as a date range (leave the end blank while it's ongoing), with an optional note. Events are included in JSON export/import and the Google Drive backup
+- "Exercises Improved" no longer counts a drop in performance against you if the session fell during a logged event, or within 14 days after an illness or injury ends - it's shown as e.g. "-3.5kg · After illness" instead of a red decline, the same way Quality focus already works
+- Insights chat and reports now get the full event list, and every session during or shortly after one is tagged with its health context, so the AI reads a post-illness dip or a sick-week gap in context instead of flagging it as a plateau, regression or consistency problem
 
 ### v1.8.6
 - Every exercise entry sent to the AI is now tagged all_time_pb:true when the app's own full-history tracking (the same logic behind the "PBs This Month" counter) has verified it's a genuine all-time best - the AI is told to trust that flag rather than judge PB status itself, in either direction (don't miss a real one, don't invent one that isn't there). This only settles the one narrow, objectively-computable question of "was this a PB" - the AI still reads and reasons over the full raw history itself for everything else (plateaus, trends, warning signs, deliberate quality-focus trade-offs), exactly as before
