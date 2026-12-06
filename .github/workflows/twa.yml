@@ -39,9 +39,7 @@ jobs:
 
       - name: Print SHA-256 fingerprint
         env:
-          # Fallback is the original, already-public password; once the KEYSTORE_PASSWORD
-          # repo secret is set (e.g. after rotating the signing key) the fallback goes unused.
-          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'heavyduty2024' }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           echo "====== SHA-256 (must match .well-known/assetlinks.json) ======"
           keytool -list -v -keystore twa-app/keystore.jks \
@@ -58,8 +56,8 @@ jobs:
         run: gradle assembleRelease
         env:
           KEYSTORE_PATH: ../keystore.jks
-          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'heavyduty2024' }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'heavyduty2024' }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
       - name: Remove keystore from workspace
         if: always()
