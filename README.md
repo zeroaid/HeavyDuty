@@ -111,6 +111,10 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.9.6
+- Fixed genuine PBs being missed when a heavier weight had been lifted for low reps years earlier (e.g. Seated Leg Curl 77.5kg ×18 was ignored because of an old 102.5kg ×4). A PB now also counts when you do more reps than ever before at that weight or anything heavier. Dropping the weight to get more reps still doesn't count
+- PBs This Month now shows the reps alongside the weight, and the Insights AI is told which kind of PB each one is
+
 ### v1.9.5
 - Shortened the Health event sheet titles to "Log Event" / "Edit Event"
 
