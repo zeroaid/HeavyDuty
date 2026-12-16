@@ -111,6 +111,11 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.9.7
+- Profile now asks for the month and year you were born and started weight training, instead of a typed-in age and years training. Both are worked out fresh every time, so they no longer go out of date as time passes
+- Existing profiles are converted automatically (estimated from when the profile was saved) and the form flags them so you can check them
+- The Insights AI now gets your exact age, training age to one decimal place, and when your in-app log starts, so it knows the log doesn't cover your whole training history
+
 ### v1.9.6
 - Fixed genuine PBs being missed when a heavier weight had been lifted for low reps years earlier (e.g. Seated Leg Curl 77.5kg ×18 was ignored because of an old 102.5kg ×4). A PB now also counts when you do more reps than ever before at that weight or anything heavier. Dropping the weight to get more reps still doesn't count
 - PBs This Month now shows the reps alongside the weight, and the Insights AI is told which kind of PB each one is
