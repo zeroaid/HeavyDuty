@@ -111,6 +111,10 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.9.8
+- Fixed Edit Workout reading the wrong fields: values typed on the Edit screen didn't appear until saving, changes could be lost or mixed up, and exercise notes didn't save. A hidden copy of the Log Workout form was being read instead of the Edit form
+- Reps can now be 0, for when an exercise couldn't be done (e.g. a broken machine). A 0-rep entry is kept with its note but is left out of PBs, Exercises Improved, the exercise chart and the "Last:" hint, and the Insights AI is told it wasn't performed rather than a failed set
+
 ### v1.9.7
 - Profile now asks for the month and year you were born and started weight training, instead of a typed-in age and years training. Both are worked out fresh every time, so they no longer go out of date as time passes
 - Existing profiles are converted automatically (estimated from when the profile was saved) and the form flags them so you can check them
