@@ -111,6 +111,11 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.9.9
+- Fixed "Same as mine" for cardio photos: it now takes the machine's numbers as being in your own units with no conversion. Before, it still trusted the units read from the photo, so a km display misread as miles was converted anyway (10.92 km showed as 17.6 km)
+- After reading a photo the matching button (Miles / KM) is now selected for you, so a wrong reading is visible and one tap fixes it
+- The photo reader is now told to use the unit labels printed on the display (e.g. TOTAL (KM), AVERAGE SPEED (KPH), MIN/KM) and only report miles/mph when the screen actually shows them
+
 ### v1.9.8
 - Fixed Edit Workout reading the wrong fields: values typed on the Edit screen didn't appear until saving, changes could be lost or mixed up, and exercise notes didn't save. A hidden copy of the Log Workout form was being read instead of the Edit form
 - Reps can now be 0, for when an exercise couldn't be done (e.g. a broken machine). A 0-rep entry is kept with its note but is left out of PBs, Exercises Improved, the exercise chart and the "Last:" hint, and the Insights AI is told it wasn't performed rather than a failed set
