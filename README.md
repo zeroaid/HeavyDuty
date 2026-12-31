@@ -111,6 +111,10 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.10.0
+- The cardio photo "Same as mine" button now says which units it means, e.g. "Mine (KM)"
+- Settings' "Weight unit" is now "Units", with options "Metric (kg, km)" and "Imperial (lbs, miles)", since it sets distance and speed as well as weight
+
 ### v1.9.9
 - Fixed "Same as mine" for cardio photos: it now takes the machine's numbers as being in your own units with no conversion. Before, it still trusted the units read from the photo, so a km display misread as miles was converted anyway (10.92 km showed as 17.6 km)
 - After reading a photo the matching button (Miles / KM) is now selected for you, so a wrong reading is visible and one tap fixes it
